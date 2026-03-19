@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supabase Design System | Design Pattern</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================
+  DESIGN TOKENS — Supabase Design System
+  Extracted via reverse-engineering supabase.com
+  Source: Radix Colors + Custom Brand Tokens
+============================================ */
+:root {
+  /* ===== BRAND COLORS (Supabase Green) ===== */
+  --color-brand-1: hsla(153, 80%, 99%, 1);
+  --color-brand-2: hsla(148, 88%, 97%, 1);
+  --color-brand-3: hsla(148, 76%, 95%, 1);
+  --color-brand-4: hsla(148, 68%, 92%, 1);
+  --color-brand-5: hsla(148, 59%, 88%, 1);
+  --color-brand-6: hsla(149, 43%, 82%, 1);
+  --color-brand-7: hsla(149, 43%, 69%, 1);
+  --color-brand-8: hsla(154, 55%, 45%, 1);
+  --color-brand-9: hsla(153, 60%, 53%, 1);   /* Primary CTA */
+  --color-brand-10: hsla(153, 50%, 50%, 1);  /* Hover */
+  --color-brand-11: hsla(153, 50%, 34%, 1);  /* Text */
+  --color-brand-12: hsla(153, 40%, 12%, 1);  /* Dark */
+
+  /* ===== GRAY SCALE (Radix Slate) ===== */
+  --color-scale-1: hsl(206, 30%, 98.8%);
+  --color-scale-2: hsl(210, 16.7%, 97.6%);
+  --color-scale-3: hsl(209, 13.3%, 95.3%);
+  --color-scale-4: hsl(209, 12.2%, 93.2%);
+  --color-scale-5: hsl(208, 11.7%, 91.1%);
+  --color-scale-6: hsl(208, 11.3%, 88.9%);
+  --color-scale-7: hsl(207, 11.1%, 85.9%);
+  --color-scale-8: hsl(205, 10.7%, 78%);
+  --color-scale-9: hsl(206, 6%, 56.1%);
+  --color-scale-10: hsl(206, 5.8%, 52.3%);
+  --color-scale-11: hsl(206, 6%, 43.5%);
+  --color-scale-12: hsl(206, 24%, 9%);
+
+  /* ===== DARK GRAY SCALE ===== */
+  --color-dark-100: hsl(0, 0%, 8.6%);
+  --color-dark-200: hsl(0, 0%, 11%);
+  --color-dark-300: hsl(0, 0%, 13.7%);
+  --color-dark-400: hsl(0, 0%, 15.7%);
+  --color-dark-500: hsl(0, 0%, 18%);
+  --color-dark-600: hsl(0, 0%, 20.4%);
+  --color-dark-700: hsl(0, 0%, 24.3%);
+  --color-dark-800: hsl(0, 0%, 31.4%);
+  --color-dark-900: hsl(0, 0%, 43.9%);
+  --color-dark-1000: hsl(0, 0%, 49.4%);
+  --color-dark-1100: hsl(0, 0%, 62.7%);
+  --color-dark-1200: hsl(0, 0%, 92.9%);
+
+  /* ===== STATUS COLORS ===== */
+  --color-green-9: hsl(151, 55%, 41.5%);
+  --color-red-9: hsl(358, 75%, 59%);
+  --color-amber-9: hsl(39, 100%, 57%);
+  --color-blue-9: hsl(206, 100%, 50%);
+  --color-purple-9: hsl(272, 51%, 54%);
+
+  /* ===== BACKGROUNDS ===== */
+  --bg-default: #020405;
+  --bg-surface-75: #111415;
+  --bg-surface-100: #141516;
+  --bg-surface-200: #1c1c1c;
+  --bg-overlay: rgba(28,28,28,0.25);
+
+  /* ===== TYPOGRAPHY ===== */
+  --font-family-body: 'Inter', sans-serif;
+  --font-family-mono: 'Source Code Pro', 'Courier New', monospace;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* ===== FONT SIZES ===== */
+  --text-xs: 10px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-md: 16px;
+  --text-lg: 18px;
+  --text-xl: 19px;
+  --text-2xl: 24px;
+  --text-3xl: 28px;
+  --text-4xl: 32px;
+  --text-display: 2rem;
+  --text-hero: 14rem;
+
+  /* ===== LINE HEIGHTS ===== */
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-11: 1.1;
+  --leading-16: 1.6;
+
+  /* ===== LETTER SPACING ===== */
+  --tracking-tight: -0.025em;
+  --tracking-tighter: -0.05em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.025em;
+  --tracking-wider: 0.05em;
+  --tracking-widest: 0.1em;
+  --tracking-minus-15: -0.15px;
+  --tracking-minus-5: -1.5px;
+
+  /* ===== SPACING ===== */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 32px;
+  --spacing-xl: 64px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* ===== CONTAINERS ===== */
+  --content-width-xl: 1128px;
+  --container-max: 1280px;
+
+  /* ===== BORDER RADIUS ===== */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* ===== BORDERS ===== */
+  --border-width-none: 0;
+  --border-width-xs: 1px;
+  --border-width-sm: 2px;
+  --border-width-md: 4px;
+  --border-color: rgba(255,255,255,0.08);
+
+  /* ===== SHADOWS ===== */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
+  --shadow-brand: 0 0 20px hsla(153,60%,53%,0.25);
+
+  /* ===== TRANSITIONS ===== */
+  --transition-fast: 0.15s;
+  --transition-normal: 0.25s;
+  --transition-slow: 0.5s;
+  --ease-default: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* ===== ICON SIZES ===== */
+  --icon-xs: 12px;
+  --icon-sm: 16px;
+  --icon-md: 18px;
+
+  /* ===== Z-INDEX ===== */
+  --z-base: 1;
+  --z-dropdown: 10;
+  --z-header: 20;
+  --z-overlay: 100;
+}
+
+/* ============================================
+  RESET & BASE
+============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-family-body);
+  font-size: var(--text-base);
+  background-color: var(--bg-default);
+  color: var(--color-dark-1200);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+code, pre { font-family: var(--font-family-mono); }
+
+/* ============================================
+  LAYOUT
+============================================ */
+.ds-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+
+/* ============================================
+  SIDEBAR
+============================================ */
+.ds-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background-color: var(--bg-surface-75);
+  border-right: 1px solid var(--border-color);
+  padding: var(--space-6) 0;
+  overflow-y: auto;
+  z-index: var(--z-header);
+}
+
+.ds-sidebar-logo {
+  padding: 0 var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: var(--space-4);
+}
+
+.ds-sidebar-logo img {
+  height: 22px;
+  width: auto;
+  display: block;
+}
+
+.ds-nav-label {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-dark-900);
+  padding: var(--space-3) var(--space-4) var(--space-2);
+}
+
+.ds-nav-link {
+  display: block;
+  padding: 6px var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--color-dark-1000);
+  border-radius: var(--radius-sm);
+  margin: 1px var(--space-2);
+  transition: all var(--transition-fast) var(--ease-default);
+}
+
+.ds-nav-link:hover,
+.ds-nav-link.active {
+  background-color: rgba(255,255,255,0.05);
+  color: var(--color-brand-9);
+}
+
+/* ============================================
+  MAIN
+============================================ */
+.ds-main {
+  padding: var(--space-12) var(--space-16);
+  max-width: 1200px;
+}
+
+/* ============================================
+  SCROLL PROGRESS
+============================================ */
+.ds-scroll-indicator {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-brand-9), var(--color-brand-7));
+  z-index: 999;
+  width: 0%;
+  transition: width 0.1s;
+}
+
+/* ============================================
+  HEADER
+============================================ */
+.ds-header {
+  margin-bottom: var(--space-20);
+  padding-bottom: var(--space-10);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ds-badge-version {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-brand-9);
+  background: rgba(63,207,142,0.1);
+  border: 1px solid rgba(63,207,142,0.2);
+  border-radius: var(--radius-full);
+  padding: 3px 10px;
+  margin-bottom: var(--space-4);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+}
+
+.ds-header-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.ds-header-logo img {
+  height: 32px;
+}
+
+.ds-title {
+  font-size: 52px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-tighter);
+  line-height: var(--leading-tight);
+  color: var(--color-dark-1200);
+  margin-bottom: var(--space-3);
+}
+
+.ds-subtitle {
+  font-size: var(--text-lg);
+  color: var(--color-dark-1000);
+  max-width: 640px;
+  line-height: var(--leading-relaxed);
+}
+
+.ds-header-meta {
+  display: flex;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.ds-meta-item {
+  font-size: var(--text-sm);
+  color: var(--color-dark-900);
+}
+
+.ds-meta-item strong {
+  color: var(--color-dark-1200);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ============================================
+  SECTION
+============================================ */
+.ds-section {
+  margin-bottom: var(--space-24);
+  scroll-margin-top: var(--space-6);
+}
+
+.ds-section-header {
+  margin-bottom: var(--space-8);
+}
+
+.ds-section-title {
+  font-size: var(--text-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-dark-1200);
+  letter-spacing: var(--tracking-tight);
+  margin-bottom: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ds-section-title::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 24px;
+  background: var(--color-brand-9);
+  border-radius: var(--radius-xs);
+  flex-shrink: 0;
+}
+
+.ds-section-desc {
+  font-size: var(--text-md);
+  color: var(--color-dark-900);
+  line-height: var(--leading-relaxed);
+  max-width: 700px;
+}
+
+.ds-subsection-title {
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-dark-1100);
+  margin-bottom: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+/* ============================================
+  COLORS
+============================================ */
+.ds-color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+
+.ds-color-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface-75);
+}
+
+.ds-color-swatch {
+  height: 80px;
+  width: 100%;
+}
+
+.ds-color-info {
+  padding: var(--space-3);
+}
+
+.ds-color-name {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-dark-1200);
+  margin-bottom: 2px;
+}
+
+.ds-color-value {
+  font-size: var(--text-xs);
+  color: var(--color-dark-900);
+  font-family: var(--font-family-mono);
+}
+
+.ds-color-usage {
+  font-size: var(--text-xs);
+  color: var(--color-dark-800);
+  margin-top: 4px;
+}
+
+/* Brand scale strip */
+.ds-color-scale {
+  display: flex;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: var(--space-3);
+  border: 1px solid var(--border-color);
+}
+
+.ds-color-scale-item {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4px;
+}
+
+.ds-color-scale-label {
+  font-size: 8px;
+  color: rgba(0,0,0,0.5);
+  font-weight: 600;
+}
+
+/* ============================================
+  TYPOGRAPHY
+============================================ */
+.ds-type-scale {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.ds-type-item {
+  padding: var(--space-5) var(--space-6);
+  background: var(--bg-surface-75);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.ds-type-preview {
+  color: var(--color-dark-1200);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-type-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.ds-type-meta span {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
+  color: var(--color-dark-900);
+}
+
+.ds-type-tag {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-brand-9);
+  background: rgba(63,207,142,0.1);
+  border-radius: var(--radius-sm);
+  padding: 2px 8px;
+  width: fit-content;
+  margin-bottom: var(--space-1);
+}
+
+/* Mono preview */
+.ds-mono-example {
+  background: var(--bg-surface-100);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5) var(--space-6);
+  font-family: var(--font-family-mono);
+  color: var(--color-brand-9);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+/* ============================================
+  SPACING
+============================================ */
+.ds-spacing-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ds-spacing-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-surface-75);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+}
+
+.ds-spacing-bar-wrap {
+  width: 200px;
+  flex-shrink: 0;
+}
+
+.ds-spacing-bar {
+  height: 8px;
+  background: linear-gradient(90deg, var(--color-brand-9), var(--color-brand-7));
+  border-radius: var(--radius-full);
+}
+
+.ds-spacing-name {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-dark-1200);
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.ds-spacing-value {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
+  color: var(--color-brand-9);
+  background: rgba(63,207,142,0.08);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.ds-spacing-desc {
+  font-size: var(--text-xs);
+  color: var(--color-dark-800);
+}
+
+/* ============================================
+  COMPONENTS — BUTTONS
+============================================ */
+.ds-component-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.ds-component-card {
+  background: var(--bg-surface-75);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+
+.ds-component-label {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-dark-900);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  margin-bottom: var(--space-4);
+}
+
+.ds-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  margin-bottom: var(--space-4);
+  padding: var(--space-5);
+  background: var(--bg-default);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+/* Supabase Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--text-sm);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast) var(--ease-default);
+  white-space: nowrap;
+  height: 32px;
+  padding: 0 var(--space-3);
+}
+
+.btn-primary {
+  background: var(--color-brand-9);
+  color: #020405;
+  border-color: var(--color-brand-10);
+}
+.btn-primary:hover { background: var(--color-brand-10); }
+
+.btn-default {
+  background: var(--bg-surface-100);
+  color: var(--color-dark-1200);
+  border-color: var(--border-color);
+}
+.btn-default:hover { background: var(--bg-surface-200); border-color: rgba(255,255,255,0.15); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-dark-1200);
+  border-color: var(--border-color);
+}
+.btn-outline:hover { background: rgba(255,255,255,0.05); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-dark-1000);
+  border-color: transparent;
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.05); color: var(--color-dark-1200); }
+
+.btn-danger {
+  background: var(--color-red-9);
+  color: #fff;
+  border-color: var(--color-red-9);
+}
+.btn-danger:hover { opacity: 0.9; }
+
+.btn-sm {
+  height: 26px;
+  padding: 0 var(--space-2);
+  font-size: var(--text-xs);
+  border-radius: var(--radius-sm);
+}
+
+.btn-lg {
+  height: 40px;
+  padding: 0 var(--space-5);
+  font-size: var(--text-base);
+  border-radius: var(--radius-sm);
+}
+
+.btn-icon {
+  width: 32px;
+  padding: 0;
+  justify-content: center;
+}
+
+/* ============================================
+  COMPONENTS — BADGES
+============================================ */
+.ds-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  border: 1px solid;
+}
+
+.badge-brand {
+  background: rgba(63,207,142,0.1);
+  color: var(--color-brand-9);
+  border-color: rgba(63,207,142,0.25);
+}
+.badge-blue {
+  background: rgba(0,112,243,0.1);
+  color: #3b9eff;
+  border-color: rgba(0,112,243,0.25);
+}
+.badge-amber {
+  background: rgba(255,193,7,0.1);
+  color: #f5a623;
+  border-color: rgba(255,193,7,0.25);
+}
+.badge-red {
+  background: rgba(240,82,82,0.1);
+  color: #f87171;
+  border-color: rgba(240,82,82,0.25);
+}
+.badge-purple {
+  background: rgba(139,92,246,0.1);
+  color: #a78bfa;
+  border-color: rgba(139,92,246,0.25);
+}
+.badge-outline {
+  background: transparent;
+  color: var(--color-dark-1000);
+  border-color: var(--border-color);
+}
+
+/* ============================================
+  COMPONENTS — INPUTS / FORMS
+============================================ */
+.ds-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.ds-form-card {
+  background: var(--bg-surface-75);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+
+.form-group { margin-bottom: var(--space-4); }
+
+.form-label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-dark-1100);
+  margin-bottom: var(--space-2);
+}
+
+.form-input {
+  width: 100%;
+  height: 32px;
+  background: var(--bg-default);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--space-3);
+  font-family: var(--font-family-body);
+  font-size: var(--text-sm);
+  color: var(--color-dark-1200);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.form-input:focus {
+  border-color: var(--color-brand-8);
+  box-shadow: 0 0 0 2px rgba(63,207,142,0.15);
+}
+
+.form-input::placeholder { color: var(--color-dark-800); }
+
+.form-input-error { border-color: var(--color-red-9); }
+.form-input-error:focus { box-shadow: 0 0 0 2px rgba(240,82,82,0.15); }
+
+.form-hint {
+  font-size: var(--text-xs);
+  color: var(--color-dark-800);
+  margin-top: 4px;
+}
+
+.form-error-msg {
+  font-size: var(--text-xs);
+  color: #f87171;
+  margin-top: 4px;
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 80px;
+  background: var(--bg-default);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-family-body);
+  font-size: var(--text-sm);
+  color: var(--color-dark-1200);
+  outline: none;
+  resize: vertical;
+  transition: border-color var(--transition-fast);
+}
+
+.form-textarea:focus {
+  border-color: var(--color-brand-8);
+  box-shadow: 0 0 0 2px rgba(63,207,142,0.15);
+}
+
+.form-select {
+  width: 100%;
+  height: 32px;
+  background: var(--bg-default);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--space-3);
+  font-family: var(--font-family-body);
+  font-size: var(--text-sm);
+  color: var(--color-dark-1200);
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23636363' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 30px;
+  transition: border-color var(--transition-fast);
+}
+
+.form-select:focus {
+  border-color: var(--color-brand-8);
+  box-shadow: 0 0 0 2px rgba(63,207,142,0.15);
+}
+
+/* Toggle / Switch */
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+}
+.toggle input { display: none; }
+.toggle-track {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-surface-200);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.toggle-thumb {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: var(--color-dark-900);
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+  transition: all var(--transition-fast);
+}
+.toggle.active .toggle-track { background: var(--color-brand-9); border-color: var(--color-brand-10); }
+.toggle.active .toggle-thumb { background: #020405; transform: translateX(16px); }
+
+/* Checkbox */
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+
+.checkbox-box {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xs);
+  background: var(--bg-default);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.checkbox-box.checked {
+  background: var(--color-brand-9);
+  border-color: var(--color-brand-10);
+}
+
+.checkbox-box.checked::after {
+  content: '✓';
+  font-size: 10px;
+  color: #020405;
+  font-weight: 700;
+}
+
+.checkbox-label {
+  font-size: var(--text-sm);
+  color: var(--color-dark-1100);
+}
+
+/* ============================================
+  COMPONENTS — CARDS
+============================================ */
+.ds-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+/* Feature Card */
+.feature-card {
+  background: var(--bg-surface-75);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  transition: border-color var(--transition-normal);
+}
+
+.feature-card:hover {
+  border-color: rgba(255,255,255,0.15);
+}
+
+.feature-card-icon {
+  width: 36px;
+  height: 36px;
+  background: rgba(63,207,142,0.1);
+  border: 1px solid rgba(63,207,142,0.2);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-bottom: var(--space-4);
+}
+
+.feature-card-title {
+  font-size: var(--text-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-dark-1200);
+  margin-bottom: var(--space-2);
+  letter-spacing: var(--tracking-tight);
+}
+
+.feature-card-desc {
+  font-size: var(--text-sm);
+  color: var(--color-dark-900);
+  line-height: var(--leading-relaxed);
+}
+
+/* Logo Card (partners) */
+.logo-card {
+  background: var(--bg-surface-75);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  transition: border-color var(--transition-normal);
+  filter: grayscale(1) brightness(0.7);
+}
+
+.logo-card:hover {
+  filter: grayscale(0) brightness(1);
+  border-color: rgba(255,255,255,0.15);
+}
+
+.logo-card img {
+  height: 24px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Stat Card */
+.stat-card {
+  background: var(--bg-surface-75);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+
+.stat-value {
+  font-size: 36px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-dark-1200);
+  letter-spacing: var(--tracking-tighter);
+  line-height: 1;
+  margin-bottom: var(--space-2);
+}
+
+.stat-value span { color: var(--color-brand-9); }
+
+.stat-label {
+  font-size: var(--text-sm);
+  color: var(--color-dark-900);
+}
+
+/* ============================================
+  COMPONENTS — NAVIGATION
+============================================ */
+.ds-nav-example {
+  margin-bottom: var(--space-8);
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-6);
+  height: 56px;
+  background: rgba(2,4,5,0.95);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+}
+
+.nav-bar-logo {
+  display: flex;
+  align-items: center;
+}
+
+.nav-bar-logo img {
+  height: 20px;
+}
+
+.nav-bar-menu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.nav-bar-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-sm);
+  color: var(--color-dark-1000);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.nav-bar-link:hover {
+  color: var(--color-dark-1200);
+  background: rgba(255,255,255,0.05);
+}
+
+.nav-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ============================================
+  COMPONENTS — ALERTS / BANNERS
+============================================ */
+.ds-alerts-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  border: 1px solid;
+  font-size: var(--text-sm);
+}
+
+.alert-icon { flex-shrink: 0; font-size: 16px; margin-top: 1px; }
+
+.alert-content { flex: 1; }
+
+.alert-title {
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: 2px;
+}
+
+.alert-msg { color: inherit; opacity: 0.8; }
+
+.alert-success {
+  background: rgba(63,207,142,0.08);
+  border-color: rgba(63,207,142,0.2);
+  color: #4ade80;
+}
+
+.alert-warning {
+  background: rgba(255,193,7,0.08);
+  border-color: rgba(255,193,7,0.2);
+  color: #fbbf24;
+}
+
+.alert-error {
+  background: rgba(248,113,113,0.08);
+  border-color: rgba(248,113,113,0.2);
+  color: #f87171;
+}
+
+.alert-info {
+  background: rgba(59,158,255,0.08);
+  border-color: rgba(59,158,255,0.2);
+  color: #60a5fa;
+}
+
+/* ============================================
+  COMPONENTS — CODE BLOCK
+============================================ */
+.ds-code-block {
+  background: var(--bg-surface-100);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: var(--space-6);
+}
+
+.ds-code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-surface-75);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ds-code-block-title {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-dark-900);
+  font-family: var(--font-family-mono);
+}
+
+.ds-code-block-copy {
+  font-size: var(--text-xs);
+  color: var(--color-dark-800);
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-fast);
+}
+
+.ds-code-block-copy:hover { color: var(--color-dark-1200); }
+
+.ds-code-block pre {
+  padding: var(--space-5) var(--space-5);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-sm);
+  color: var(--color-dark-1100);
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+.ds-code-block .token-brand { color: var(--color-brand-9); }
+.ds-code-block .token-blue { color: #60a5fa; }
+.ds-code-block .token-gray { color: var(--color-dark-900); }
+.ds-code-block .token-orange { color: #fb923c; }
+.ds-code-block .token-purple { color: #a78bfa; }
+.ds-code-block .token-string { color: #86efac; }
+
+/* ============================================
+  RADIUS SHOWCASE
+============================================ */
+.ds-radius-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.ds-radius-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ds-radius-box {
+  width: 64px;
+  height: 64px;
+  background: var(--bg-surface-100);
+  border: 1px solid var(--border-color);
+}
+
+.ds-radius-label {
+  font-size: var(--text-xs);
+  color: var(--color-dark-900);
+  text-align: center;
+}
+
+.ds-radius-value {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
+  color: var(--color-brand-9);
+}
+
+/* ============================================
+  TRANSITIONS
+============================================ */
+.ds-transitions-grid {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-8);
+}
+
+.ds-transition-item {
+  background: var(--bg-surface-75);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5) var(--space-6);
+  text-align: center;
+  min-width: 140px;
+}
+
+.ds-transition-box {
+  width: 48px;
+  height: 48px;
+  background: var(--color-brand-9);
+  border-radius: var(--radius-sm);
+  margin: 0 auto var(--space-3);
+  transition: transform 0.25s;
+}
+
+.ds-transition-item:hover .ds-transition-box {
+  transform: scale(1.15) rotate(4deg);
+}
+
+.ds-transition-name {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-dark-1200);
+  margin-bottom: 2px;
+}
+
+.ds-transition-value {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
+  color: var(--color-dark-900);
+}
+
+/* ============================================
+  FOOTER
+============================================ */
+.ds-footer {
+  margin-top: var(--space-24);
+  padding-top: var(--space-10);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ds-footer-logo img { height: 18px; opacity: 0.5; }
+
+.ds-footer-text {
+  font-size: var(--text-xs);
+  color: var(--color-dark-800);
+}
+
+/* ============================================
+  UTILITIES
+============================================ */
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-6 { margin-bottom: var(--space-6); }
+.mb-8 { margin-bottom: var(--space-8); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.flex-wrap { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+
+</style>
+</head>
+<body>
+
+<div class="ds-scroll-indicator" id="scrollIndicator"></div>
+
+<div class="ds-layout">
+
+  <!-- ==================== SIDEBAR ==================== -->
+  <aside class="ds-sidebar">
+    <div class="ds-sidebar-logo">
+      <img src="https://supabase.com/_next/image?url=https%3A%2F%2Ffrontend-assets.supabase.com%2Fwww%2Fd29fbf6eb78d%2F_next%2Fstatic%2Fmedia%2Fsupabase-logo-wordmark--dark.b36ebb5f.png&w=256&q=75" alt="Supabase">
+    </div>
+    <nav>
+      <div class="ds-nav-label">Foundations</div>
+      <a href="#colors" class="ds-nav-link active">Colors</a>
+      <a href="#typography" class="ds-nav-link">Typography</a>
+      <a href="#spacing" class="ds-nav-link">Spacing</a>
+      <a href="#radius" class="ds-nav-link">Border Radius</a>
+
+      <div class="ds-nav-label">Components</div>
+      <a href="#buttons" class="ds-nav-link">Buttons</a>
+      <a href="#badges" class="ds-nav-link">Badges</a>
+      <a href="#forms" class="ds-nav-link">Forms</a>
+      <a href="#cards" class="ds-nav-link">Cards</a>
+      <a href="#navigation" class="ds-nav-link">Navigation</a>
+      <a href="#alerts" class="ds-nav-link">Alerts</a>
+      <a href="#code" class="ds-nav-link">Code Blocks</a>
+
+      <div class="ds-nav-label">Patterns</div>
+      <a href="#transitions" class="ds-nav-link">Transitions</a>
+      <a href="#partners" class="ds-nav-link">Partner Logos</a>
+    </nav>
+  </aside>
+
+  <!-- ==================== MAIN ==================== -->
+  <main class="ds-main">
+
+    <!-- HEADER -->
+    <header class="ds-header">
+      <div class="ds-badge-version">⬡ Design System v2.0 · Extracted 2026</div>
+      <div class="ds-header-logo">
+        <img src="https://supabase.com/_next/image?url=https%3A%2F%2Ffrontend-assets.supabase.com%2Fwww%2Fd29fbf6eb78d%2F_next%2Fstatic%2Fmedia%2Fsupabase-logo-wordmark--dark.b36ebb5f.png&w=256&q=75" alt="Supabase Logo">
+      </div>
+      <h1 class="ds-title">Design System</h1>
+      <p class="ds-subtitle">A complete documentation of Supabase's visual language — extracted via reverse-engineering from supabase.com. Covers tokens, components, and patterns.</p>
+      <div class="ds-header-meta">
+        <div class="ds-meta-item">Stack: <strong>Next.js + Tailwind CSS + Radix Colors</strong></div>
+        <div class="ds-meta-item">Font: <strong>Inter + Source Code Pro</strong></div>
+        <div class="ds-meta-item">Theme: <strong>Dark-first</strong></div>
+      </div>
+    </header>
+
+    <!-- ===== COLORS ===== -->
+    <section id="colors" class="ds-section">
+      <div class="ds-section-header">
+        <h2 class="ds-section-title">Colors</h2>
+        <p class="ds-section-desc">Supabase uses a dark-first palette built on <strong>Radix Colors</strong> (Slate scale) combined with a custom green brand scale. The brand green (<code>hsl(153, 60%, 53%)</code>) is the primary accent, used for CTAs, links, and highlights.</p>
+      </div>
+
+      <h3 class="ds-subsection-title">Brand Green Scale</h3>
+      <div class="ds-color-scale">
+        <div class="ds-color-scale-item" style="background: hsla(153,80%,99%,1)"><span class="ds-color-scale-label" style="color:#888">1</span></div>
+        <div class="ds-color-scale-item" style="background: hsla(148,88%,97%,1)"><span class="ds-color-scale-label" style="color:#888">2</span></div>
+        <div class="ds-color-scale-item" style="background: hsla(148,76%,95%,1)"><span class="ds-color-scale-label" style="color:#888">3</span></div>
+        <div class="ds-color-scale-item" style="background: hsla(148,68%,92%,1)"><span class="ds-color-scale-label" style="color:#888">4</span></div>
+        <div class="ds-color-scale-item" style="background: hsla(148,59%,88%,1)"><span class="ds-color-scale-label" style="color:#888">5</span></div>
+        <div class="ds-color-scale-item" style="background: hsla(149,43%,82%,1)"><span class="ds-color-scale-label" style="color:#888">6</span></div>
+        <div class="ds-color-scale-item" style="background: hsla(149,43%,69%,1)"><span class="ds-color-scale-label" style="color:#999">7</span></div>
+        <div class="ds-color-scale-item" style="background: hsla(154,55%,45%,1)"><span class="ds-color-scale-label" style="color:#fff">8</span></div>
+        <div class="ds-color-scale-item" style="background: hsla(153,60%,53%,1)"><span class="ds-color-scale-label" style="color:#fff">9</span></div>
+        <div class="ds-color-scale-item" style="background: hsla(153,50%,50%,1)"><span class="ds-color-scale-label" style="color:#fff">10</span></div>
+        <div class="ds-color-scale-item" style="background: hsla(153,50%,34%,1)"><span class="ds-color-scale-label" style="color:#fff">11</span></div>
+        <div class="ds-color-scale-item" style="background: hsla(153,40%,12%,1)"><span class="ds-color-scale-label" style="color:#fff">12</span></div>
+      </div>
+
+      <h3 class="ds-subsection-title">Core Tokens</h3>
+      <div class="ds-color-grid mb-8">
+        <div class="ds-color-card">
+          <div class="ds-color-swatch" style="background: hsla(153,60%,53%,1);"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Brand Primary</div>
+            <div class="ds-color-value">--color-brand-9</div>
+            <div class="ds-color-usage">CTAs, active links, icons</div>
+          </div>
+        </div>
+        <div class="ds-color-card">
+          <div class="ds-color-swatch" style="background: #020405;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Background</div>
+            <div class="ds-color-value">#020405</div>
+            <div class="ds-color-usage">Page background (dark)</div>
+          </div>
+        </div>
+        <div class="ds-color-card">
+          <div class="ds-color-swatch" style="background: #111415;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Surface 75</div>
+            <div class="ds-color-value">--bg-surface-75</div>
+            <div class="ds-color-usage">Cards, sidebar, panels</div>
+          </div>
+        </div>
+        <div class="ds-color-card">
+          <div class="ds-color-swatch" style="background: #141516;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Surface 100</div>
+            <div class="ds-color-value">--bg-surface-100</div>
+            <div class="ds-color-usage">Elevated panels, inputs bg</div>
+          </div>
+        </div>
+        <div class="ds-color-card">
+          <div class="ds-color-swatch" style="background: #1c1c1c;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Surface 200</div>
+            <div class="ds-color-value">--bg-surface-200</div>
+            <div class="ds-color-usage">Hover states, toggles</div>
+          </div>
+        </div>
+        <div class="ds-color-card">
+          <div class="ds-color-swatch" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.08);"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Border</div>
+            <div class="ds-color-value">rgba(255,255,255,0.08)</div>
+            <div class="ds-color-usage">All borders and dividers</div>
+          </div>
+        </div>
+        <div class="ds-color-card">
+          <div class="ds-color-swatch" style="background: hsl(206,24%,9%);"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Scale 12 (Text)</div>
+            <div class="ds-color-value">hsl(206,24%,9%)</div>
+            <div class="ds-color-usage">Primary text (light mode)</div>
+          </div>
+        </div>
+        <div class="ds-color-card">
+          <div class="ds-color-swatch" style="background: hsl(206,6%,56.1%);"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Scale 9 (Muted)</div>
+            <div class="ds-color-value">hsl(206,6%,56.1%)</div>
+            <div class="ds-color-usage">Placeholder, subtitles</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="ds-subsection-title">Status Colors</h3>
+      <div class="ds-color-grid">
+        <div class="ds-color-card">
+          <div class="ds-color-swatch" style="background: hsl(151,55%,41.5%);"></div>
+          <div class="ds-color-info"><div class="ds-color-name">Success</div><div class="ds-color-value">hsl(151,55%,41.5%)</div></div>
+        </div>
+        <div class="ds-color-card">
+          <div class="ds-color-swatch" style="background: hsl(358,75%,59%);"></div>
+          <div class="ds-color-info"><div class="ds-color-name">Danger</div><div class="ds-color-value">hsl(358,75%,59%)</div></div>
+        </div>
+        <div class="ds-color-card">
+          <div class="ds-color-swatch" style="background: hsl(39,100%,57%);"></div>
+          <div class="ds-color-info"><div class="ds-color-name">Warning</div><div class="ds-color-value">hsl(39,100%,57%)</div></div>
+        </div>
+        <div class="ds-color-card">
+          <div class="ds-color-swatch" style="background: hsl(206,100%,50%);"></div>
+          <div class="ds-color-info"><div class="ds-color-name">Info / Blue</div><div class="ds-color-value">hsl(206,100%,50%)</div></div>
+        </div>
+        <div class="ds-color-card">
+          <div class="ds-color-swatch" style="background: hsl(272,51%,54%);"></div>
+          <div class="ds-color-info"><div class="ds-color-name">Purple</div><div class="ds-color-value">hsl(272,51%,54%)</div></div>
+        </div>
+      </div>
+
+      <div class="ds-code-block">
+        <div class="ds-code-block-header">
+          <span class="ds-code-block-title">CSS Variables — Core</span>
+        </div>
+        <pre><span class="token-gray">:root {</span>
+  <span class="token-blue">--color-brand-9</span>: <span class="token-string">hsla(153, 60%, 53%, 1)</span>;  <span class="token-gray">/* Primary CTA */</span>
+  <span class="token-blue">--color-brand-10</span>: <span class="token-string">hsla(153, 50%, 50%, 1)</span>; <span class="token-gray">/* Hover */</span>
+  <span class="token-blue">--bg-default</span>: <span class="token-string">#020405</span>;
+  <span class="token-blue">--bg-surface-75</span>: <span class="token-string">#111415</span>;
+  <span class="token-blue">--bg-surface-100</span>: <span class="token-string">#141516</span>;
+  <span class="token-blue">--border-color</span>: <span class="token-string">rgba(255,255,255,0.08)</span>;
+  <span class="token-blue">--spacing-scale</span>: <span class="token-string">2px</span>;
+  <span class="token-blue">--font-family-body</span>: <span class="token-string">'Inter'</span>, sans-serif;
+<span class="token-gray">}</span></pre>
+      </div>
+    </section>
+
+    <!-- ===== TYPOGRAPHY ===== -->
+    <section id="typography" class="ds-section">
+      <div class="ds-section-header">
+        <h2 class="ds-section-title">Typography</h2>
+        <p class="ds-section-desc">Primary font: <strong>Inter</strong> (body & UI). Monospace: <strong>Source Code Pro</strong> + <strong>Office Code Pro</strong> (code blocks). Uses negative letter-spacing for headings and tight line-heights.</p>
+      </div>
+
+      <div class="ds-type-scale mb-8">
+        <div class="ds-type-item">
+          <div>
+            <div class="ds-type-tag">Display</div>
+            <div class="ds-type-preview" style="font-size:48px;font-weight:800;letter-spacing:-0.05em;line-height:1.1;">Build in a weekend.</div>
+          </div>
+          <div class="ds-type-meta">
+            <span>48px / 800 weight</span>
+            <span>tracking: -0.05em</span>
+            <span>leading: 1.1</span>
+          </div>
+        </div>
+        <div class="ds-type-item">
+          <div>
+            <div class="ds-type-tag">H1</div>
+            <div class="ds-type-preview" style="font-size:36px;font-weight:700;letter-spacing:-0.025em;line-height:1.25;">Scale to billions.</div>
+          </div>
+          <div class="ds-type-meta">
+            <span>36px / 700 weight</span>
+            <span>tracking: -0.025em</span>
+            <span>leading: 1.25</span>
+          </div>
+        </div>
+        <div class="ds-type-item">
+          <div>
+            <div class="ds-type-tag">H2</div>
+            <div class="ds-type-preview" style="font-size:28px;font-weight:600;letter-spacing:-0.025em;line-height:1.25;">Your entire backend as a service.</div>
+          </div>
+          <div class="ds-type-meta">
+            <span>28px / 600 weight</span>
+            <span>tracking: -0.025em</span>
+          </div>
+        </div>
+        <div class="ds-type-item">
+          <div>
+            <div class="ds-type-tag">H3</div>
+            <div class="ds-type-preview" style="font-size:22px;font-weight:600;">Postgres Database</div>
+          </div>
+          <div class="ds-type-meta">
+            <span>22px / 600 weight</span>
+          </div>
+        </div>
+        <div class="ds-type-item">
+          <div>
+            <div class="ds-type-tag">Body</div>
+            <div class="ds-type-preview" style="font-size:16px;font-weight:400;line-height:1.625;color: hsl(206, 6%, 56.1%)">Every Supabase project is a dedicated Postgres database, trusted by millions of developers.</div>
+          </div>
+          <div class="ds-type-meta">
+            <span>16px / 400 weight</span>
+            <span>leading: 1.625</span>
+          </div>
+        </div>
+        <div class="ds-type-item">
+          <div>
+            <div class="ds-type-tag">Small</div>
+            <div class="ds-type-preview" style="font-size:12px;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;color: hsl(206,6%,43.5%)">AUTHENTICATION · DATABASE · STORAGE</div>
+          </div>
+          <div class="ds-type-meta">
+            <span>12px / 500 weight</span>
+            <span>tracking: 0.05em</span>
+            <span>uppercase</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="ds-subsection-title">Monospace (Code)</h3>
+      <div class="ds-mono-example">
+        <span style="color:#60a5fa">const</span> <span style="color:#86efac">supabase</span> = <span style="color:#60a5fa">createClient</span>(<span style="color:var(--color-brand-9)">'https://xyzcompany.supabase.co'</span>, <span style="color:var(--color-brand-9)">'public-anon-key'</span>)<br><br>
+        <span style="color:#60a5fa">const</span> { <span style="color:#86efac">data</span>, <span style="color:#86efac">error</span> } = <span style="color:#60a5fa">await</span> supabase<br>
+        &nbsp;&nbsp;.<span style="color:#60a5fa">from</span>(<span style="color:var(--color-brand-9)">'countries'</span>)<br>
+        &nbsp;&nbsp;.<span style="color:#60a5fa">select</span>()
+      </div>
+    </section>
+
+    <!-- ===== SPACING ===== -->
+    <section id="spacing" class="ds-section">
+      <div class="ds-section-header">
+        <h2 class="ds-section-title">Spacing</h2>
+        <p class="ds-section-desc">Built on a 2px base scale (<code>--spacing-scale: 2px</code>). Key named tokens: xs (4px), sm (8px), md (16px), lg (32px), xl (64px).</p>
+      </div>
+
+      <div class="ds-spacing-list mb-6">
+        <div class="ds-spacing-item">
+          <div class="ds-spacing-name">xs</div>
+          <div class="ds-spacing-bar-wrap"><div class="ds-spacing-bar" style="width:4px"></div></div>
+          <div class="ds-spacing-value">4px</div>
+          <div class="ds-spacing-desc">Icon gaps, tiny padding</div>
+        </div>
+        <div class="ds-spacing-item">
+          <div class="ds-spacing-name">sm</div>
+          <div class="ds-spacing-bar-wrap"><div class="ds-spacing-bar" style="width:8px"></div></div>
+          <div class="ds-spacing-value">8px</div>
+          <div class="ds-spacing-desc">Compact padding</div>
+        </div>
+        <div class="ds-spacing-item">
+          <div class="ds-spacing-name">md</div>
+          <div class="ds-spacing-bar-wrap"><div class="ds-spacing-bar" style="width:16px"></div></div>
+          <div class="ds-spacing-value">16px</div>
+          <div class="ds-spacing-desc">Default inner padding</div>
+        </div>
+        <div class="ds-spacing-item">
+          <div class="ds-spacing-name">lg</div>
+          <div class="ds-spacing-bar-wrap"><div class="ds-spacing-bar" style="width:32px"></div></div>
+          <div class="ds-spacing-value">32px</div>
+          <div class="ds-spacing-desc">Section spacing</div>
+        </div>
+        <div class="ds-spacing-item">
+          <div class="ds-spacing-name">xl</div>
+          <div class="ds-spacing-bar-wrap"><div class="ds-spacing-bar" style="width:64px"></div></div>
+          <div class="ds-spacing-value">64px</div>
+          <div class="ds-spacing-desc">Large section gaps</div>
+        </div>
+        <div class="ds-spacing-item">
+          <div class="ds-spacing-name">2xl</div>
+          <div class="ds-spacing-bar-wrap"><div class="ds-spacing-bar" style="width:96px"></div></div>
+          <div class="ds-spacing-value">96px</div>
+          <div class="ds-spacing-desc">Hero sections</div>
+        </div>
+        <div class="ds-spacing-item">
+          <div class="ds-spacing-name">content</div>
+          <div class="ds-spacing-bar-wrap"><div class="ds-spacing-bar" style="width:180px"></div></div>
+          <div class="ds-spacing-value">1128px</div>
+          <div class="ds-spacing-desc">Max content width</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BORDER RADIUS ===== -->
+    <section id="radius" class="ds-section">
+      <div class="ds-section-header">
+        <h2 class="ds-section-title">Border Radius</h2>
+        <p class="ds-section-desc">Supabase uses a subtle, square-ish radius system. UI components default to 4px or 8px; cards use 8–16px.</p>
+      </div>
+
+      <div class="ds-radius-grid mb-6">
+        <div class="ds-radius-item">
+          <div class="ds-radius-box" style="border-radius:2px"></div>
+          <div class="ds-radius-label">xs</div>
+          <div class="ds-radius-value">2px</div>
+        </div>
+        <div class="ds-radius-item">
+          <div class="ds-radius-box" style="border-radius:4px"></div>
+          <div class="ds-radius-label">sm</div>
+          <div class="ds-radius-value">4px</div>
+        </div>
+        <div class="ds-radius-item">
+          <div class="ds-radius-box" style="border-radius:8px"></div>
+          <div class="ds-radius-label">lg</div>
+          <div class="ds-radius-value">8px</div>
+        </div>
+        <div class="ds-radius-item">
+          <div class="ds-radius-box" style="border-radius:16px"></div>
+          <div class="ds-radius-label">xl</div>
+          <div class="ds-radius-value">16px</div>
+        </div>
+        <div class="ds-radius-item">
+          <div class="ds-radius-box" style="border-radius:9999px"></div>
+          <div class="ds-radius-label">full</div>
+          <div class="ds-radius-value">9999px</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BUTTONS ===== -->
+    <section id="buttons" class="ds-section">
+      <div class="ds-section-header">
+        <h2 class="ds-section-title">Buttons</h2>
+        <p class="ds-section-desc">Buttons use 4px border-radius, height 32px (default), and fast 0.15s transitions. The primary CTA uses the brand green.</p>
+      </div>
+
+      <div class="ds-component-grid mb-8">
+        <div class="ds-component-card">
+          <div class="ds-component-label">Primary</div>
+          <div class="ds-preview">
+            <button class="btn btn-primary btn-sm">Small</button>
+            <button class="btn btn-primary">Default</button>
+            <button class="btn btn-primary btn-lg">Large</button>
+          </div>
+          <div class="ds-code-block">
+            <pre style="font-size:11px">.btn-primary { background: var(--color-brand-9); color: #020405; }</pre>
+          </div>
+        </div>
+
+        <div class="ds-component-card">
+          <div class="ds-component-label">Default</div>
+          <div class="ds-preview">
+            <button class="btn btn-default btn-sm">Small</button>
+            <button class="btn btn-default">Default</button>
+            <button class="btn btn-default btn-lg">Large</button>
+          </div>
+          <div class="ds-code-block">
+            <pre style="font-size:11px">.btn-default { background: var(--bg-surface-100); border: 1px solid var(--border-color); }</pre>
+          </div>
+        </div>
+
+        <div class="ds-component-card">
+          <div class="ds-component-label">Outline & Ghost</div>
+          <div class="ds-preview">
+            <button class="btn btn-outline">Outline</button>
+            <button class="btn btn-ghost">Ghost</button>
+            <button class="btn btn-danger">Danger</button>
+          </div>
+        </div>
+
+        <div class="ds-component-card">
+          <div class="ds-component-label">With Icons</div>
+          <div class="ds-preview">
+            <button class="btn btn-primary">⬡ Start for free</button>
+            <button class="btn btn-default">Docs →</button>
+            <button class="btn btn-icon btn-default">⚙</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BADGES ===== -->
+    <section id="badges" class="ds-section">
+      <div class="ds-section-header">
+        <h2 class="ds-section-title">Badges</h2>
+        <p class="ds-section-desc">Badges use a pill shape with subtle colored backgrounds and matching border. Used for status indicators, feature labels, and category tags.</p>
+      </div>
+
+      <div class="ds-badges-row mb-6">
+        <span class="badge badge-brand">⬡ New</span>
+        <span class="badge badge-brand">Open Source</span>
+        <span class="badge badge-blue">Beta</span>
+        <span class="badge badge-amber">Preview</span>
+        <span class="badge badge-red">Deprecated</span>
+        <span class="badge badge-purple">Enterprise</span>
+        <span class="badge badge-outline">v2.0.0</span>
+        <span class="badge badge-outline">MIT License</span>
+      </div>
+    </section>
+
+    <!-- ===== FORMS ===== -->
+    <section id="forms" class="ds-section">
+      <div class="ds-section-header">
+        <h2 class="ds-section-title">Forms</h2>
+        <p class="ds-section-desc">Form elements are minimal and dark-native. Height 32px, 4px border-radius. Focus state shows a brand green ring. Uses Inter for all labels and inputs.</p>
+      </div>
+
+      <div class="ds-form-grid mb-8">
+        <div class="ds-form-card">
+          <div class="ds-component-label">Text Fields</div>
+          <div class="form-group">
+            <label class="form-label">Email address</label>
+            <input type="email" class="form-input" placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" placeholder="••••••••">
+            <span class="form-hint">Must be at least 8 characters.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Error state</label>
+            <input type="text" class="form-input form-input-error" value="invalid@">
+            <span class="form-error-msg">Enter a valid email address.</span>
+          </div>
+        </div>
+
+        <div class="ds-form-card">
+          <div class="ds-component-label">Select, Textarea & Controls</div>
+          <div class="form-group">
+            <label class="form-label">Region</label>
+            <select class="form-select">
+              <option>East US (N. Virginia)</option>
+              <option>West EU (Ireland)</option>
+              <option>Southeast Asia (Singapore)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea class="form-textarea" placeholder="Write a short description..."></textarea>
+          </div>
+          <div style="display:flex;gap:var(--space-6);align-items:center;margin-top:var(--space-4)">
+            <div style="display:flex;align-items:center;gap:var(--space-3)">
+              <div class="toggle active">
+                <div class="toggle-track"></div>
+                <div class="toggle-thumb"></div>
+              </div>
+              <span class="form-label" style="margin:0">Enabled</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:var(--space-3)">
+              <div class="toggle">
+                <div class="toggle-track"></div>
+                <div class="toggle-thumb"></div>
+              </div>
+              <span class="form-label" style="margin:0">Disabled</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:var(--space-4);margin-top:var(--space-4)">
+            <label class="checkbox-group">
+              <div class="checkbox-box checked"></div>
+              <span class="checkbox-label">Enable RLS</span>
+            </label>
+            <label class="checkbox-group">
+              <div class="checkbox-box"></div>
+              <span class="checkbox-label">Allow anonymous</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CARDS ===== -->
+    <section id="cards" class="ds-section">
+      <div class="ds-section-header">
+        <h2 class="ds-section-title">Cards</h2>
+        <p class="ds-section-desc">Cards use surface-75 background, 1px border, and 8px radius. Feature cards include an icon, title, and description. Hover reveals a slightly brighter border.</p>
+      </div>
+
+      <h3 class="ds-subsection-title">Feature Cards</h3>
+      <div class="ds-cards-grid mb-8">
+        <div class="feature-card">
+          <div class="feature-card-icon">🗄️</div>
+          <div class="feature-card-title">Database</div>
+          <div class="feature-card-desc">Every project is a full Postgres database. No limits, no compromises.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-icon">🔐</div>
+          <div class="feature-card-title">Authentication</div>
+          <div class="feature-card-desc">Add user sign-ups and logins. Supports OAuth, magic links, and more.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-icon">⚡</div>
+          <div class="feature-card-title">Edge Functions</div>
+          <div class="feature-card-desc">Deploy server-side TypeScript functions globally, near your users.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-icon">📦</div>
+          <div class="feature-card-title">Storage</div>
+          <div class="feature-card-desc">Store and serve large files. Built-in CDN with image transformations.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-icon">🔴</div>
+          <div class="feature-card-title">Realtime</div>
+          <div class="feature-card-desc">Listen to database changes via WebSockets. Pub/Sub at scale.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-icon">🔍</div>
+          <div class="feature-card-title">Vector</div>
+          <div class="feature-card-desc">Store vector embeddings and run similarity searches with pgvector.</div>
+        </div>
+      </div>
+
+      <h3 class="ds-subsection-title">Stat Cards</h3>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4);margin-bottom:var(--space-8)">
+        <div class="stat-card">
+          <div class="stat-value">1M<span>+</span></div>
+          <div class="stat-label">Databases launched</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">100K<span>+</span></div>
+          <div class="stat-label">Organizations</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">99.<span>9%</span></div>
+          <div class="stat-label">Uptime SLA</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NAVIGATION ===== -->
+    <section id="navigation" class="ds-section">
+      <div class="ds-section-header">
+        <h2 class="ds-section-title">Navigation</h2>
+        <p class="ds-section-desc">Sticky top nav with backdrop blur. Dark semi-transparent background with a fine 1px border. Logo on the left, links center, actions on the right.</p>
+      </div>
+
+      <div class="ds-nav-example">
+        <nav class="nav-bar">
+          <div class="nav-bar-logo">
+            <img src="https://supabase.com/_next/image?url=https%3A%2F%2Ffrontend-assets.supabase.com%2Fwww%2Fd29fbf6eb78d%2F_next%2Fstatic%2Fmedia%2Fsupabase-logo-wordmark--dark.b36ebb5f.png&w=256&q=75" alt="Supabase">
+          </div>
+          <ul class="nav-bar-menu">
+            <li><a href="#" class="nav-bar-link">Product ↓</a></li>
+            <li><a href="#" class="nav-bar-link">Developers ↓</a></li>
+            <li><a href="#" class="nav-bar-link">Enterprise</a></li>
+            <li><a href="#" class="nav-bar-link">Pricing</a></li>
+            <li><a href="#" class="nav-bar-link">Blog</a></li>
+          </ul>
+          <div class="nav-bar-actions">
+            <button class="btn btn-ghost">Sign in</button>
+            <button class="btn btn-primary">Start your project</button>
+          </div>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===== ALERTS ===== -->
+    <section id="alerts" class="ds-section">
+      <div class="ds-section-header">
+        <h2 class="ds-section-title">Alerts</h2>
+        <p class="ds-section-desc">Inline alerts for feedback, warnings, and errors. Use colored backgrounds with matching border at low opacity for a non-distracting but readable treatment.</p>
+      </div>
+
+      <div class="ds-alerts-list mb-8">
+        <div class="alert alert-success">
+          <div class="alert-icon">✓</div>
+          <div class="alert-content">
+            <div class="alert-title">Success</div>
+            <div class="alert-msg">Your changes have been saved successfully.</div>
+          </div>
+        </div>
+        <div class="alert alert-info">
+          <div class="alert-icon">ℹ</div>
+          <div class="alert-content">
+            <div class="alert-title">Info</div>
+            <div class="alert-msg">Your project is being migrated to the new infrastructure.</div>
+          </div>
+        </div>
+        <div class="alert alert-warning">
+          <div class="alert-icon">⚠</div>
+          <div class="alert-content">
+            <div class="alert-title">Warning</div>
+            <div class="alert-msg">You are approaching your storage limit. Upgrade your plan.</div>
+          </div>
+        </div>
+        <div class="alert alert-error">
+          <div class="alert-icon">✕</div>
+          <div class="alert-content">
+            <div class="alert-title">Error</div>
+            <div class="alert-msg">Failed to connect to database. Check your credentials and try again.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CODE BLOCKS ===== -->
+    <section id="code" class="ds-section">
+      <div class="ds-section-header">
+        <h2 class="ds-section-title">Code Blocks</h2>
+        <p class="ds-section-desc">Code blocks use <strong>Source Code Pro</strong> monospace, surface-100 background. Syntax highlighting uses brand green for strings and blue for keywords.</p>
+      </div>
+
+      <div class="ds-code-block mb-6">
+        <div class="ds-code-block-header">
+          <span class="ds-code-block-title">JavaScript — supabase-js</span>
+          <button class="ds-code-block-copy">Copy</button>
+        </div>
+        <pre><span class="token-blue">import</span> { createClient } <span class="token-blue">from</span> <span class="token-string">'@supabase/supabase-js'</span>
+
+<span class="token-blue">const</span> <span class="token-brand">supabase</span> = createClient(
+  <span class="token-string">'https://your-project.supabase.co'</span>,
+  <span class="token-string">'your-anon-key'</span>
+)
+
+<span class="token-blue">const</span> { data, error } = <span class="token-blue">await</span> supabase
+  .from(<span class="token-string">'todos'</span>)
+  .select(<span class="token-string">'*'</span>)
+  .eq(<span class="token-string">'user_id'</span>, userId)
+  .order(<span class="token-string">'created_at'</span>, { ascending: <span class="token-blue">false</span> })</pre>
+      </div>
+
+      <div class="ds-code-block">
+        <div class="ds-code-block-header">
+          <span class="ds-code-block-title">SQL — Row Level Security</span>
+          <button class="ds-code-block-copy">Copy</button>
+        </div>
+        <pre><span class="token-purple">CREATE POLICY</span> <span class="token-string">"Users can only see their own todos"</span>
+  <span class="token-blue">ON</span> todos
+  <span class="token-blue">FOR SELECT</span>
+  <span class="token-blue">USING</span> (auth.uid() = user_id);</pre>
+      </div>
+    </section>
+
+    <!-- ===== TRANSITIONS ===== -->
+    <section id="transitions" class="ds-section">
+      <div class="ds-section-header">
+        <h2 class="ds-section-title">Transitions</h2>
+        <p class="ds-section-desc">Supabase uses subtle, fast transitions for all interactive elements. Default easing is <code>cubic-bezier(0.25, 0.46, 0.45, 0.94)</code>.</p>
+      </div>
+
+      <div class="ds-transitions-grid mb-8">
+        <div class="ds-transition-item">
+          <div class="ds-transition-box" style="transition: transform 0.15s;"></div>
+          <div class="ds-transition-name">Fast</div>
+          <div class="ds-transition-value">0.15s</div>
+        </div>
+        <div class="ds-transition-item">
+          <div class="ds-transition-box" style="transition: transform 0.25s;"></div>
+          <div class="ds-transition-name">Normal</div>
+          <div class="ds-transition-value">0.25s</div>
+        </div>
+        <div class="ds-transition-item">
+          <div class="ds-transition-box" style="transition: transform 0.5s;"></div>
+          <div class="ds-transition-name">Slow</div>
+          <div class="ds-transition-value">0.5s</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PARTNERS ===== -->
+    <section id="partners" class="ds-section">
+      <div class="ds-section-header">
+        <h2 class="ds-section-title">Partner Logos</h2>
+        <p class="ds-section-desc">Partner logos are shown in a desaturated, low-brightness state. On hover they gain full color. Extracted directly from supabase.com.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:var(--space-3);margin-bottom:var(--space-8)">
+        <div class="logo-card"><img src="https://supabase.com/images/logos/publicity/mozilla.svg" alt="Mozilla"></div>
+        <div class="logo-card"><img src="https://supabase.com/images/logos/publicity/github.svg" alt="GitHub"></div>
+        <div class="logo-card"><img src="https://supabase.com/images/logos/publicity/1password.svg" alt="1Password"></div>
+        <div class="logo-card"><img src="https://supabase.com/images/logos/publicity/pwc.svg" alt="PwC"></div>
+        <div class="logo-card"><img src="https://supabase.com/images/logos/publicity/pika.svg" alt="Pika"></div>
+        <div class="logo-card"><img src="https://supabase.com/images/logos/publicity/humata.svg" alt="Humata"></div>
+        <div class="logo-card"><img src="https://supabase.com/images/logos/publicity/udio.svg" alt="Udio"></div>
+        <div class="logo-card"><img src="https://supabase.com/images/logos/publicity/langchain.svg" alt="LangChain"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="ds-footer">
+      <div class="ds-footer-logo">
+        <img src="https://supabase.com/_next/image?url=https%3A%2F%2Ffrontend-assets.supabase.com%2Fwww%2Fd29fbf6eb78d%2F_next%2Fstatic%2Fmedia%2Fsupabase-logo-wordmark--dark.b36ebb5f.png&w=256&q=75" alt="Supabase">
+      </div>
+      <div class="ds-footer-text">Design System extracted via reverse-engineering · design-system-extractor v2.0 · March 2026</div>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  // Scroll Progress Indicator
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = (scrollTop / docHeight) * 100;
+    document.getElementById('scrollIndicator').style.width = pct + '%';
+  });
+
+  // Active nav on scroll
+  const sections = document.querySelectorAll('.ds-section');
+  const navLinks = document.querySelectorAll('.ds-nav-link');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+    });
+  });
+
+  // Smooth scroll
+  navLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
